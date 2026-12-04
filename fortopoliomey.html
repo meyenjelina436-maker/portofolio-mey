@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mey Enjelina Saragih | Portofolio Manajemen Informatika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        accent: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Scrollbar */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Editable Highlight Mode */
+        .edit-active [contenteditable="true"] {
+            outline: 2px dashed #6366f1;
+            outline-offset: 4px;
+            border-radius: 6px;
+            background-color: rgba(99, 102, 241, 0.06);
+            transition: all 0.2s ease;
+        }
+        .edit-active [contenteditable="true"]:focus {
+            outline: 2px solid #10b981;
+            background-color: rgba(16, 185, 129, 0.08);
+        }
+
+        /* Subtle Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 selection:bg-primary-500 selection:text-white">
+
+    <!-- Toast Notification Container (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Edit Mode Banner Indicator -->
+    <div id="edit-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-40 bg-primary-600 text-white px-4 py-2 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 border border-primary-400">
+        <i data-lucide="edit-3" class="w-4 h-4 animate-pulse"></i>
+        <span>Mode Ubah Data Aktif — Klik teks mana saja untuk mengedit langsung</span>
+        <button onclick="resetDefaultData()" class="ml-2 underline hover:text-primary-200 text-xs">Reset</button>
+    </div>
+
+    <!-- 1. NAVIGATION BAR (Glassmorphism + Dark/Light + Edit Mode) -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-200/70 dark:border-slate-800/70 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-primary-600 to-violet-600 flex items-center justify-center text-white font-heading font-bold text-lg shadow-md shadow-primary-500/20 group-hover:scale-105 transition-transform">
+                        M
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight leading-none">Mey Enjelina</span>
+                        <span class="text-[11px] font-medium text-primary-600 dark:text-primary-400 mt-0.5">Manajemen Informatika</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#tentang" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Tentang</a>
+                    <a href="#keahlian" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Keahlian</a>
+                    <a href="#proyek" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Proyek</a>
+                    <a href="#pendidikan" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Pendidikan</a>
+                    <a href="#kontak" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Action Controls: Edit Mode, Theme Toggle, Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Quick Edit Toggle Button -->
+                    <button id="edit-toggle-btn" onclick="toggleEditMode()" title="Ubah Data Cepat (Edit Mode)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-primary-50 text-slate-700 hover:text-primary-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline" id="edit-btn-text">Ubah Data</span>
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                        <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-2">
+            <a href="#tentang" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-slate-800">Tentang Saya</a>
+            <a href="#keahlian" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-slate-800">Keahlian</a>
+            <a href="#proyek" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-slate-800">Proyek & Pengalaman</a>
+            <a href="#pendidikan" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-slate-800">Pendidikan & Organisasi</a>
+            <a href="#kontak" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-slate-800">Kontak</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+        <!-- Decorative Ambient Background Blobs -->
+        <div class="absolute top-20 -left-10 w-72 h-72 bg-primary-400/20 dark:bg-primary-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob pointer-events-none"></div>
+        <div class="absolute top-32 -right-10 w-72 h-72 bg-emerald-400/20 dark:bg-emerald-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob animation-delay-2000 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Campus & NIM Badge -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300 editable-field" data-key="heroStatus">
+                            Mahasiswa Manajemen Informatika • Universitas Dumai
+                        </span>
+                        <span class="text-slate-300 dark:text-slate-700">|</span>
+                        <span class="text-xs font-mono font-medium text-primary-600 dark:text-primary-400 editable-field" data-key="heroNim">
+                            NIM: 250101010
+                        </span>
+                    </div>
+
+                    <!-- Main Heading -->
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                        Halo, Saya <br class="hidden sm:inline">
+                        <span class="bg-gradient-to-r from-primary-600 via-violet-600 to-emerald-500 bg-clip-text text-transparent editable-field" data-key="heroName">
+                            Mey Enjelina Saragih
+                        </span>
+                    </h1>
+
+                    <!-- Professional Short Bio -->
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed editable-field" data-key="heroBio">
+                        Mahasiswa Program Studi <strong>Manajemen Informatika</strong> di <strong>Universitas Dumai</strong> yang memiliki ketertarikan mendalam pada analisis sistem informasi, perancangan basis data, pengelolaan data digital, serta pengembangan aplikasi web modern yang efisien dan solutif.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#proyek" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-lg shadow-primary-600/25 hover:shadow-primary-600/40 transition-all hover:-translate-y-0.5">
+                            <span>Lihat Proyek</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all hover:-translate-y-0.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-primary-600 dark:text-primary-400"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <div class="pt-4 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 border-t border-slate-200/80 dark:border-slate-800">
+                        <div>
+                            <p class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white editable-field" data-key="stat1Val">MI</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Program Studi</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white editable-field" data-key="stat2Val">5+</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Proyek Akademik</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white editable-field" data-key="stat3Val">Dumai</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Riau, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Profile Visual Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Decorative Gradient Frame -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-tr from-primary-600 via-violet-500 to-emerald-400 rounded-3xl blur opacity-30 dark:opacity-40"></div>
+                        
+                        <div class="relative bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-xl">
+                            <!-- Avatar / Profile Illustration Container -->
+                            <div class="relative aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-primary-100 via-violet-100 to-emerald-50 dark:from-slate-800 dark:via-indigo-950 dark:to-slate-900 flex items-center justify-center border border-slate-100 dark:border-slate-800">
+                                <!-- Modern Stylized SVG Monogram & Tech Illustration -->
+                                <svg class="w-full h-full p-6" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="150" cy="150" r="110" fill="url(#avatarGrad)" fill-opacity="0.15"/>
+                                    <circle cx="150" cy="150" r="85" stroke="url(#avatarGrad)" stroke-width="2" stroke-dasharray="6 6"/>
+                                    <!-- Stylized Profile Silhouette + Monogram -->
+                                    <circle cx="150" cy="118" r="42" fill="url(#avatarGrad)"/>
+                                    <path d="M78 242C78 202.235 110.235 170 150 170C189.765 170 222 202.235 222 242" fill="url(#avatarGrad)"/>
+                                    <!-- Floating UI Badges inside SVG -->
+                                    <rect x="28" y="54" width="68" height="28" rx="14" fill="#4F46E5"/>
+                                    <text x="62" y="72" fill="white" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">SQL / ERD</text>
+                                    <rect x="200" y="196" width="74" height="28" rx="14" fill="#10B981"/>
+                                    <text x="237" y="214" fill="white" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Web Dev</text>
+                                    <defs>
+                                        <linearGradient id="avatarGrad" x1="60" y1="60" x2="240" y2="250" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#4F46E5"/>
+                                            <stop offset="0.5" stop-color="#7C3AED"/>
+                                            <stop offset="1" stop-color="#10B981"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+
+                            <!-- Profile Card Footer Info -->
+                            <div class="mt-5 flex items-center justify-between">
+                                <div>
+                                    <h2 class="font-heading font-bold text-slate-900 dark:text-white text-lg">Mey Enjelina Saragih</h2>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-primary-600 dark:text-primary-400"></i>
+                                        <span>Universitas Dumai</span>
+                                    </p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+                                    Aktif Kuliah
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TENTANG SAYA (ABOUT ME) -->
+    <section id="tentang" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Profil Singkat</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Tentang Saya</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                    Menggabungkan pemahaman manajemen proses bisnis dengan solusi teknologi informasi yang terstruktur.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Main Narrative Card -->
+                <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-900 p-7 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-100/70 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300 text-xs font-semibold">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                            <span>Ringkasan Latar Belakang</span>
+                        </div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Membangun Jembatan Antara Kebutuhan Organisasi dan Teknologi Digital
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed editable-field" data-key="aboutPara1">
+                            Saya adalah mahasiswa aktif Program Studi <strong>Manajemen Informatika</strong> di <strong>Universitas Dumai</strong>. Selama proses perkuliahan, saya fokus mempelajari bagaimana sistem informasi dirancang, dikelola, dan dioptimalkan untuk membantu pengambilan keputusan serta meningkatkan efisiensi administrasi organisasi.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed editable-field" data-key="aboutPara2">
+                            Saya memiliki ketertarikan pada pengembangan antarmuka web modern, pemodelan basis data relasional (ERD & SQL), analisis kebutuhan sistem, serta pemanfaatan perangkat lunak perkantoran dan AI untuk produktivitas kerja. Saya senang belajar hal baru, teliti dalam mengolah data, dan terbiasa bekerja sama dalam tim proyek maupun kegiatan kemahasiswaan.
+                        </p>
+                    </div>
+
+                    <!-- Personal Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center text-primary-600 dark:text-primary-400 shadow-sm border border-slate-200/70 dark:border-slate-700">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Domisili</p>
+                                <p class="font-semibold text-slate-800 dark:text-slate-200 editable-field" data-key="infoCity">Kota Dumai, Riau</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm border border-slate-200/70 dark:border-slate-700">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Program Studi</p>
+                                <p class="font-semibold text-slate-800 dark:text-slate-200 editable-field" data-key="infoMajor">Manajemen Informatika</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Focus Pillars -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-primary-600 to-violet-700 text-white shadow-lg shadow-primary-600/15">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center mb-4">
+                            <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg">Analisis & Manajemen Sistem</h4>
+                        <p class="text-primary-100 text-sm mt-1.5 leading-relaxed">
+                            Merancang alur kerja sistem informasi (Flowchart, DFD, UML) dan struktur basis data yang terintegrasi untuk kebutuhan instansi maupun bisnis.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Pengembangan Web & Olah Data</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1.5 leading-relaxed">
+                            Membangun tampilan aplikasi web responsif berbasis HTML,dan menyajikan laporan analitik data yang informatif.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KEAHLIAN (SKILLS) -->
+    <section id="keahlian" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Kompetensi & Tools</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Keahlian Utama</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                    Kombinasi keterampilan teknis pengembangan perangkat lunak, manajemen basis data, dan produktivitas digital.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Category 1: Pengembangan Web -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Pengembangan Web</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">Frontend & Antarmuka Pengguna</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">HTML5 & Semantic Web</span>
+                                <span class="text-primary-600 dark:text-primary-400">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary-600 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">CSS3 & Tailwind CSS</span>
+                                <span class="text-primary-600 dark:text-primary-400">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary-600 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">JavaScript (DOM & Interaktif)</span>
+                                <span class="text-primary-600 dark:text-primary-400">78%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary-600 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CSS3</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Responsive UI</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Manajemen Basis Data & Sistem Informasi -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Basis Data & Sistem</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">Perancangan & Analisis Informasi</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Perancangan ERD & Normalisasi</span>
+                                <span class="text-violet-600 dark:text-violet-400">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-violet-600 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Query SQL (MySQL / MariaDB)</span>
+                                <span class="text-violet-600 dark:text-violet-400">84%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-violet-600 rounded-full" style="width: 84%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Analisis Sistem (DFD & UML)</span>
+                                <span class="text-violet-600 dark:text-violet-400">86%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-violet-600 rounded-full" style="width: 86%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ERD</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SQL</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MySQL</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Analisis Sistem</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Produktivitas & Desain -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Produktivitas & Desain</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">Olah Data, Dokumentasi & Kreatif</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Microsoft Office (Excel, Word, PPT)</span>
+                                <span class="text-emerald-600 dark:text-emerald-400">94%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full" style="width: 94%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Pengolahan & Visualisasi Data</span>
+                                <span class="text-emerald-600 dark:text-emerald-400">87%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Desain Multimedia & AI Tools</span>
+                                <span class="text-emerald-600 dark:text-emerald-400">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MS Excel</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Figma / Canva</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">AI Productivity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROYEK & PENGALAMAN (PROJECTS & EXPERIENCE) -->
+    <section id="proyek" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Karya & Studi Kasus</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Proyek & Pengalaman</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">
+                        Kumpulan proyek akademik dan pengembangan sistem informasi yang relevan dengan bidang Manajemen Informatika.
+                    </p>
+                </div>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-primary-600"></i>
+                    Klik kartu proyek untuk melihat detail lengkap
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Project Card 1 -->
+                <article onclick="openProjectModal(0)" class="cursor-pointer group bg-slate-50 dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 hover:border-primary-400 dark:hover:border-primary-600 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-primary-600 to-indigo-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/20 text-white backdrop-blur-sm">Web & Analitik</span>
+                            <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-primary-600 transition-colors">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10 text-white">
+                            <i data-lucide="bar-chart-3" class="w-8 h-8 mb-1 opacity-90"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Aplikasi Web Survei & Analitik Data Mahasiswa
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2.5 leading-relaxed">
+                                Platform kuesioner digital berbasis web untuk mengumpulkan umpan balik layanan kampus dan menampilkan ringkasan statistik secara otomatis.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-primary-50 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300">HTML5</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-primary-50 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-primary-50 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300">JavaScript</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 2 -->
+                <article onclick="openProjectModal(1)" class="cursor-pointer group bg-slate-50 dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-600 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-violet-600 to-purple-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/20 text-white backdrop-blur-sm">Database & ERD</span>
+                            <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-violet-600 transition-colors">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10 text-white">
+                            <i data-lucide="database" class="w-8 h-8 mb-1 opacity-90"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                                Perancangan Basis Data Sistem Perpustakaan (ERD)
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2.5 leading-relaxed">
+                                Pemodelan Entity Relationship Diagram (ERD), normalisasi tabel hingga 3NF, dan implementasi query SQL untuk sirkulasi peminjaman buku.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-violet-50 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">ERD Modeling</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-violet-50 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-violet-50 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">DFD</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 3 -->
+                <article onclick="openProjectModal(2)" class="cursor-pointer group bg-slate-50 dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-emerald-600 to-teal-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/20 text-white backdrop-blur-sm">Sistem Informasi</span>
+                            <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-emerald-600 transition-colors">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10 text-white">
+                            <i data-lucide="wallet" class="w-8 h-8 mb-1 opacity-90"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                Sistem Pengelolaan Laporan Keuangan Organisasi / HIMA
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2.5 leading-relaxed">
+                                Rancangan sistem pencatatan kas masuk dan keluar himpunan mahasiswa untuk meningkatkan transparansi dan rekapitulasi laporan bulanan.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">Analisis Sistem</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">MS Excel</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">UI Prototype</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PENDIDIKAN & ORGANISASI (EDUCATION & ACTIVITIES) -->
+    <section id="pendidikan" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Riwayat & Aktivitas</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Pendidikan & Organisasi</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                    Perjalanan akademik dan keterlibatan aktif dalam organisasi kemahasiswaan di kampus.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Column 1: Pendidikan -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-7">
+                        <div class="w-11 h-11 rounded-2xl bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Riwayat Pendidikan</h3>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-primary-200 dark:border-primary-900 space-y-8">
+                        <!-- University Item -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-primary-600 ring-4 ring-primary-100 dark:ring-primary-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 editable-field" data-key="edu1Year">
+                                    2025 – Sekarang
+                                </span>
+                                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Mahasiswa Aktif</span>
+                            </div>
+                            <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white mt-2 editable-field" data-key="edu1School">
+                                Universitas Dumai
+                            </h4>
+                            <p class="text-sm font-semibold text-primary-600 dark:text-primary-400 editable-field" data-key="edu1Degree">
+                                Program Studi Manajemen Informatika (D3)
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed editable-field" data-key="edu1Desc">
+                                Mempelajari Manajemen Sistem Informasi, Pemrograman Web, Struktur Data, Basis Data Relasional, Analisis & Perancangan Sistem, serta Manajemen Proyek TI.
+                            </p>
+                        </div>
+
+                        <!-- High School Item -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-slate-100 dark:ring-slate-900"></span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 editable-field" data-key="edu2Year">
+                                2019 – 2021
+                            </span>
+                            <h4 class="font-heading font-bold text-base text-slate-900 dark:text-white mt-2 editable-field" data-key="edu2School">
+                                Sekolah Menengah Atas
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 editable-field" data-key="edu2Desc">
+                                Aktif dalam kegiatan ekstrakurikuler akademik dan pengenalan dasar teknologi komputer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Organisasi & Kepanitiaan -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-7">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Organisasi & Aktivitas</h3>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-emerald-200 dark:border-emerald-900 space-y-8">
+                        <!-- Org 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-950"></span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 editable-field" data-key="org1Year">
+                                2025 – Sekarang
+                            </span>
+                            <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white mt-2 editable-field" data-key="org1Title">
+                                Himpunan Mahasiswa Manajemen Informatika (HMMI)
+                            </h4>
+                            <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 editable-field" data-key="org1Role">
+                                Anggota Bendahara & Pengembangan Akademik • Universitas Dumai
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed editable-field" data-key="org1Desc">
+                                Berkontribusi dalam pengelolaan informasi keuangan himpunan, dan penyelenggaraan seminar dan pelatihan teknologi informasi.
+                            </p>
+                        </div>
+
+                        <!-- Org 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-slate-100 dark:ring-slate-900"></span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 editable-field" data-key="org2Year">
+                                2026
+                            </span>
+                            <h4 class="font-heading font-bold text-base text-slate-900 dark:text-white mt-2 editable-field" data-key="org2Title">
+                                Kepanitiaan Kegiatan Kampus/PMB
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed editable-field" data-key="org2Desc">
+                                Terlibat dalam tim administrasi, dan publikasi acara pengenalan kehidupan kampus
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. KONTAK (CONTACT) -->
+    <section id="kontak" class="py-20 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Mari Terhubung</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Hubungi Saya</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                    Terbuka untuk diskusi proyek sistem informasi, kolaborasi akademik, maupun kesempatan belajar bersama.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Contact Info & Copy Email -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="p-6 sm:p-7 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-6">
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Informasi Kontak</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                Silakan salin alamat email atau hubungi melalui tautan berikut.
+                            </p>
+                        </div>
+
+                        <!-- Copy Email Box -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Alamat Email</p>
+                                <p id="email-address" class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate editable-field" data-key="contactEmail">
+                                    meyenjellina436@gmail.com
+                                </p>
+                            </div>
+                            <button onclick="copyEmail()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold transition-all active:scale-95">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="space-y-3">
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-white dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-colors group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                    </div> 
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">LinkedIn</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">mey saragih saragih</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-primary-600"></i>
+                            </a>
+
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-white dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-colors group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 flex items-center justify-center">
+                                        <i data-lucide="github" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">GitHub</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">@Mey saragih</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-primary-600"></i>
+                            </a>
+
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-white dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-colors group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-pink-50 dark:bg-pink-950 text-pink-600 dark:text-pink-400 flex items-center justify-center">
+                                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Instagram</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">@meysaragih_</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-primary-600"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-5">
+                        <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Kirim Pesan Langsung</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
+                                <input type="text" id="sender-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Alamat Email</label>
+                                <input type="email" id="sender-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subjek</label>
+                            <input type="text" id="sender-subject" required placeholder="Contoh: Kolaborasi Proyek / Pertanyaan" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pesan</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Tuliskan pesan Anda untuk Mey Enjelina Saragih..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Kirim Pesan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <p>© <span id="current-year"></span> <strong class="text-slate-700 dark:text-slate-200">Mey Enjelina Saragih</strong>. Mahasiswa Manajemen Informatika — Universitas Dumai.</p>
+            <p>Dibuat dengan desain modern & responsif.</p>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-in-up">
+            <!-- Modal Header Banner -->
+            <div id="modal-banner" class="p-6 bg-gradient-to-r from-primary-600 to-violet-600 text-white flex items-start justify-between">
+                <div>
+                    <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Kategori</span>
+                    <h3 id="modal-title" class="font-heading font-bold text-xl sm:text-2xl mt-3">Judul Proyek</h3>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-7 space-y-5">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Deskripsi Proyek</h4>
+                    <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Fitur & Hasil Utama</h4>
+                    <ul id="modal-features" class="space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Teknologi & Metode</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors">
+                        Tutup Detail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Inisialisasi Ikon Lucide & Tahun Otomatis
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            initTheme();
+            loadSavedCustomData();
+            initScrollReveal();
+        });
+
+        // 1. DARK / LIGHT MODE TOGGLE
+        function initTheme() {
+            const savedTheme = localStorage.getItem('mey-portfolio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('mey-portfolio-theme', isDark ? 'dark' : 'light');
+            showToast(isDark ? 'Tema Gelap diaktifkan' : 'Tema Terang diaktifkan');
+        }
+
+        // 2. MOBILE NAVIGATION MENU
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // 3. QUICK EDIT MODE (KUSTOMISASI DATA CEPAT)
+        let isEditMode = false;
+        const defaultDataSnapshot = {};
+
+        // Simpan snapshot awal untuk fitur Reset
+        document.querySelectorAll('.editable-field').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if (key) defaultDataSnapshot[key] = el.innerHTML;
+        });
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const body = document.body;
+            const banner = document.getElementById('edit-banner');
+            const btnText = document.getElementById('edit-btn-text');
+            const editBtn = document.getElementById('edit-toggle-btn');
+            const fields = document.querySelectorAll('.editable-field');
+
+            if (isEditMode) {
+                body.classList.add('edit-active');
+                banner.classList.remove('hidden');
+                btnText.textContent = 'Simpan Data';
+                editBtn.classList.add('bg-primary-600', 'text-white', 'border-primary-600');
+                editBtn.classList.remove('bg-slate-100', 'text-slate-700');
+
+                fields.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+                showToast('Mode Ubah Data aktif. Klik teks untuk mengedit.');
+            } else {
+                body.classList.remove('edit-active');
+                banner.classList.add('hidden');
+                btnText.textContent = 'Ubah Data';
+                editBtn.classList.remove('bg-primary-600', 'text-white', 'border-primary-600');
+                editBtn.classList.add('bg-slate-100', 'text-slate-700');
+
+                const updatedData = {};
+                fields.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                    const key = el.getAttribute('data-key');
+                    if (key) updatedData[key] = el.innerHTML;
+                });
+
+                localStorage.setItem('mey-portfolio-custom-data', JSON.stringify(updatedData));
+                showToast('Perubahan profil berhasil disimpan di browser!');
+            }
+        }
+
+        function loadSavedCustomData() {
+            try {
+                const saved = localStorage.getItem('mey-portfolio-custom-data');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    document.querySelectorAll('.editable-field').forEach(el => {
+                        const key = el.getAttribute('data-key');
+                        if (key && parsed[key] !== undefined) {
+                            el.innerHTML = parsed[key];
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error('Gagal memuat data tersimpan:', e);
+            }
+        }
+
+        function resetDefaultData() {
+            localStorage.removeItem('mey-portfolio-custom-data');
+            document.querySelectorAll('.editable-field').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (key && defaultDataSnapshot[key] !== undefined) {
+                    el.innerHTML = defaultDataSnapshot[key];
+                }
+            });
+            showToast('Data dikembalikan ke pengaturan awal.');
+        }
+
+        // 4. PROJECT MODAL DETAILS
+        const projectsData = [
+            {
+                category: 'Web & Analitik Data',
+                title: 'Aplikasi Web Survei & Analitik Data Mahasiswa',
+                bannerClass: 'from-primary-600 to-indigo-800',
+                description: 'Aplikasi web interaktif yang dirancang untuk mempermudah pengumpulan kuesioner evaluasi kegiatan akademik maupun kepuasan layanan mahasiswa di lingkungan kampus, lengkap dengan ringkasan persentase otomatis.',
+                features: [
+                    'Formulir input survei responsif dan ramah pengguna di perangkat mobile.',
+                    'Validasi data otomatis untuk mencegah entri ganda atau kosong.',
+                    'Ringkasan visual hasil tanggapan untuk mendukung pengambilan keputusan.'
+                ],
+                tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Data Analytics', 'UI/UX']
+            },
+            {
+                category: 'Perancangan Basis Data',
+                title: 'Perancangan Basis Data Sistem Perpustakaan (ERD)',
+                bannerClass: 'from-violet-600 to-purple-800',
+                description: 'Studi kasus mata kuliah Sistem Basis Data yang berfokus pada pemodelan struktur database relasional untuk pengelolaan koleksi buku, keanggotaan mahasiswa, peminjaman, hingga perhitungan denda keterlambatan.',
+                features: [
+                    'Diagram ERD lengkap dengan kardinalitas dan relasi antar entitas.',
+                    'Normalisasi tabel hingga bentuk normal ketiga (3NF) untuk menghindari redundansi.',
+                    'Implementasi skema tabel dan query laporan menggunakan MySQL.'
+                ],
+                tags: ['ERD', 'Normalisasi 3NF', 'MySQL', 'SQL Query', 'DFD']
+            },
+            {
+                category: 'Sistem Informasi Organisasi',
+                title: 'Sistem Pengelolaan Laporan Keuangan Organisasi / HMMI',
+                bannerClass: 'from-emerald-600 to-teal-800',
+                description: 'Perancangan alur sistem informasi administrasi keuangan untuk Himpunan Mahasiswa guna mencatat pemasukan kas, pengeluaran program kerja, serta menyusun rekapitulasi laporan pertanggungjawaban.',
+                features: [
+                    'Pemodelan alur proses bisnis menggunakan Flowchart dan Use Case Diagram.',
+                    'Template pencatatan transaksi otomatis dengan rekap saldo real-time.',
+                    'Prototipe antarmuka dashboard bendahara yang rapi dan mudah dipahami.'
+                ],
+                tags: ['Analisis Sistem', 'UML / Flowchart', 'Microsoft Excel', 'Prototyping']
+            }
+        ];
+
+        function openProjectModal(index) {
+            const project = projectsData[index];
+            if (!project) return;
+
+            const modal = document.getElementById('project-modal');
+            const banner = document.getElementById('modal-banner');
+            
+            banner.className = `p-6 bg-gradient-to-r ${project.bannerClass} text-white flex items-start justify-between`;
+            document.getElementById('modal-category').textContent = project.category;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.description;
+
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = project.features.map(f => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = project.tags.map(t => `
+                <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    ${t}
+                </span>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal saat klik area luar
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+        });
+
+        // 5. COPY EMAIL TO CLIPBOARD (Menggunakan execCommand agar kompatibel di iframe)
+        function copyEmail() {
+            const emailText = document.getElementById('email-address').innerText.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Email "${emailText}" berhasil disalin!`);
+            } catch (err) {
+                showToast('Gagal menyalin email.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 6. CONTACT FORM INTERACTIVE HANDLER
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            showToast(`Terima kasih ${name}! Pesan Anda telah terkirim ke Mey Enjelina Saragih.`);
+            event.target.reset();
+        }
+
+        // 7. TOAST NOTIFICATION HELPER
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-xl border border-slate-700 dark:border-slate-200 animate-fade-in-up';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // 8. SCROLL REVEAL ANIMATION
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
